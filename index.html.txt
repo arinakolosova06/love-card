@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тут кое-что для тебя ❤️</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Marck+Script&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Экран загрузки -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__heart">❤️</div>
+    <p class="preloader__text">Загрузка...</p>
+  </div>
+
+  <!-- Фоновые летающие сердечки -->
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <!-- Основной контент -->
+  <main class="card" id="mainCard">
+
+    <!-- Большое сердце -->
+    <div class="big-heart" id="bigHeart">
+      <svg viewBox="0 0 32 29.6" class="big-heart__svg">
+        <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4
+        c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+      </svg>
+    </div>
+
+    <!-- Заголовок -->
+    <h1 class="title reveal">Тут кое-что для тебя ❤️</h1>
+
+    <!-- Романтический текст -->
+    <p class="subtitle reveal">
+      Я долго думала, как сказать тебе всё то, что чувствую.
+      Поэтому просто сделала это. Надеюсь, тебе понравится ✨
+    </p>
+
+    <!-- Кнопка -->
+    <button class="btn reveal" id="videoBtn">
+      <span class="btn__text">Посмотреть видео</span>
+      <span class="btn__icon">▶</span>
+    </button>
+
+    <!-- Видео (появляется после нажатия) -->
+    <div class="video-wrap" id="videoWrap">
+      <video
+        class="video"
+        id="video"
+        controls
+        playsinline
+        preload="metadata"
+        poster=""
+      >
+        <!-- Ссылка на видео будет заменена позже -->
+        <source src="" type="video/mp4" />
+        Ваш браузер не поддерживает видео.
+      </video>
+    </div>
+
+    <!-- Письмо -->
+    <section class="letter reveal">
+      <h2 class="letter__title">Несколько слов от меня</h2>
+      <div class="letter__body">
+        <p>Привет, любимость ❤️</p>
+        <p>
+          Я не мастер красивых слов, но хочу, чтобы ты знал:
+          каждый день с тобой — это подарок. Ты делаешь мой мир
+          ярче, теплее и добрее.
+        </p>
+        <p>
+          Спасибо за твою улыбку, за твоё терпение, за то, что ты
+          рядом. Я ценю каждую минуту, проведённую с тобой.
+        </p>
+        <p>
+          Пусть этот маленький сюрприз напомнит тебе о том,
+          как сильно ты мне дорог. Ты — моё самое любимое
+          «кое-что» на свете.
+        </p>
+        <p>Береги себя и знай: я всегда рядом.</p>
+      </div>
+    </section>
+
+    <!-- Подпись -->
+    <p class="signature reveal">Люблю тебя ❤️</p>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
