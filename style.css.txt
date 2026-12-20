@@ -1,0 +1,346 @@
+
+/* ===== Базовые сбросы ===== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --white: #ffffff;
+  --red: #e63946;
+  --red-dark: #c1121f;
+  --pink: #ffe5ec;
+  --pink-soft: #ffd6e0;
+  --pink-accent: #ff8fab;
+  --text: #4a2c33;
+  --shadow: 0 20px 50px rgba(230, 57, 70, 0.15);
+  --radius: 28px;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: "Comfortaa", system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background: linear-gradient(160deg, #fff5f8 0%, #ffe5ec 45%, #ffd6e0 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  padding: 24px 16px 48px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+}
+
+/* ===== Экран загрузки ===== */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: linear-gradient(160deg, #fff5f8, #ffd6e0);
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.preloader.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.preloader__heart {
+  font-size: 72px;
+  animation: heartbeat 1s ease-in-out infinite;
+  filter: drop-shadow(0 10px 20px rgba(230, 57, 70, 0.35));
+}
+
+.preloader__text {
+  font-size: 16px;
+  letter-spacing: 1px;
+  color: var(--red);
+  font-weight: 600;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.18); }
+  50% { transform: scale(0.95); }
+  75% { transform: scale(1.1); }
+}
+
+/* ===== Фоновые сердечки ===== */
+.hearts-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -40px;
+  color: var(--pink-accent);
+  opacity: 0.75;
+  animation: floatUp linear infinite;
+  will-change: transform, opacity;
+  user-select: none;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(0.6) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-110vh) scale(1.2) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+/* ===== Основная карточка ===== */
+.card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 560px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 36px 26px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 22px;
+  animation: cardIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ===== Большое сердце ===== */
+.big-heart {
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+  animation: heartPulse 1.6s ease-in-out infinite;
+}
+
+.big-heart__svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--red);
+  filter: drop-shadow(0 12px 24px rgba(230, 57, 70, 0.4));
+}
+
+@keyframes heartPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+/* ===== Заголовок ===== */
+.title {
+  font-size: clamp(22px, 5.5vw, 30px);
+  font-weight: 700;
+  color: var(--red-dark);
+  line-height: 1.25;
+}
+
+/* ===== Подзаголовок ===== */
+.subtitle {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #7a4b55;
+  max-width: 420px;
+}
+
+/* ===== Кнопка ===== */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 34px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--red), var(--pink-accent));
+  color: var(--white);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(230, 57, 70, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.45), transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 18px 36px rgba(230, 57, 70, 0.45);
+}
+
+.btn:hover::after {
+  transform: translateX(120%);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn__icon {
+  font-size: 13px;
+}
+
+.btn.hidden {
+  display: none;
+}
+
+/* ===== Видео ===== */
+.video-wrap {
+  width: 100%;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  transition: max-height 0.7s ease, opacity 0.5s ease, margin 0.5s ease;
+}
+
+.video-wrap.show {
+  max-height: 700px;
+  opacity: 1;
+  margin-top: 4px;
+}
+
+.video {
+  width: 100%;
+  display: block;
+  border-radius: 20px;
+  background: #000;
+  box-shadow: 0 14px 34px rgba(193, 18, 31, 0.25);
+}
+
+/* ===== Письмо ===== */
+.letter {
+  width: 100%;
+  text-align: left;
+  background: linear-gradient(180deg, var(--pink), #fff0f4);
+  border-radius: 22px;
+  padding: 26px 22px;
+  border: 1px solid rgba(255, 143, 171, 0.35);
+  box-shadow: 0 12px 30px rgba(255, 143, 171, 0.18);
+}
+
+.letter__title {
+  font-family: "Marck Script", cursive;
+  font-size: 26px;
+  color: var(--red-dark);
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.letter__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #6b3a44;
+}
+
+/* ===== Подпись ===== */
+.signature {
+  font-family: "Marck Script", cursive;
+  font-size: 30px;
+  color: var(--red);
+  margin-top: 4px;
+  text-shadow: 0 4px 14px rgba(230, 57, 70, 0.25);
+}
+
+/* ===== Анимации появления ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== Адаптация ===== */
+@media (max-width: 420px) {
+  .card {
+    padding: 28px 18px 26px;
+    border-radius: 24px;
+  }
+
+  .big-heart {
+    width: 78px;
+    height: 78px;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 15px 24px;
+  }
+
+  .letter {
+    padding: 22px 16px;
+  }
+
+  .signature {
+    font-size: 26px;
+  }
+}
+
+/* Уважение к настройкам пользователя */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
